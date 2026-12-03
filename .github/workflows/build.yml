@@ -134,6 +134,7 @@ jobs:
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
       - uses: gradle/actions/setup-gradle@v4
       - name: Compilar APKs e testes de unidade
+        shell: bash
         env:
           CONVERSOR_KEYSTORE: ${{ secrets.CONVERSOR_KEYSTORE_BASE64 != '' && 'release.jks' || '' }}
           CONVERSOR_KEYSTORE_PASSWORD: ${{ secrets.CONVERSOR_KEYSTORE_PASSWORD }}
